@@ -1,0 +1,15 @@
+services:
+  notificationservice:
+    build: .
+    container_name: notificationservice
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+    networks:
+      - mediawiki_default
+
+networks:
+  mediawiki_default:
+    external: true
